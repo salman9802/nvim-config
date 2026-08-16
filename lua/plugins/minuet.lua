@@ -21,6 +21,24 @@ return {
 
         notify = "debug",
 
+        virtualtext = {
+          auto_trigger_ft = {
+            "typescript",
+            "typescriptreact",
+            "javascript",
+            "javascriptreact",
+            "php",
+          },
+
+          keymap = {
+            accept = "<Tab>",
+            accept_line = "<S-Tab>",
+            next = "<A-n>",
+            prev = "<A-p>",
+            dismiss = "<Esc>",
+          },
+        },
+
         provider_options = {
           openai_fim_compatible = {
             name = "Ollama",
@@ -38,12 +56,14 @@ return {
               top_p = 0.9,
             },
 
-            template = {
-              prompt = function(pref, suff)
-                return "<|fim_prefix|>" .. pref .. "<|fim_suffix|>" .. suff .. "<|fim_middle|>"
-              end,
-              suffix = false,
-            },
+            -- NOTE: Remove manual fill in the middle templating.
+            -- Minuet doesn't need it for this specific ollama model
+            -- template = {
+            --   prompt = function(pref, suff)
+            --     return "<|fim_prefix|>" .. pref .. "<|fim_suffix|>" .. suff .. "<|fim_middle|>"
+            --   end,
+            --   suffix = false,
+            -- },
           },
         },
       })
@@ -71,7 +91,7 @@ return {
           "path",
           "snippets",
           "buffer",
-          "minuet",
+          -- "minuet", -- using ghost text, does not require blink autocomplete
         },
 
         providers = {
