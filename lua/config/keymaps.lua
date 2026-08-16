@@ -10,3 +10,13 @@ vim.keymap.set("n", "<leader>fI", function()
     ignored = true,
   })
 end, { desc = "Find all files (including ignored)" })
+
+-- ========================= AI =========================
+-- Toggle auto complete (AI completion)
+-- vim.keymap.set("n", "<leader>ai", function()
+--   require("minuet").toggle_auto_complete()
+-- end, { desc = "Toggle AI Completion" })
+
+vim.keymap.set("n", "<leader>uo", "<cmd>Minuet virtualtext toggle<cr>", {
+  desc = "Toggle AI Completion",
+})
