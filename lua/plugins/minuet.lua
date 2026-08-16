@@ -12,7 +12,8 @@ return {
         n_completions = 1,
 
         -- Give the local model enough time.
-        request_timeout = 5,
+        -- request_timeout = 5,
+        request_timeout = 20000,
 
         -- Don't spam Ollama while we're testing.
         throttle = 1000,
@@ -23,10 +24,19 @@ return {
         provider_options = {
           openai_fim_compatible = {
             name = "Ollama",
-            api_key = "TERM",
+            -- api_key = "TERM",
+            api_key = function()
+              return "ollama"
+            end,
             end_point = "http://localhost:11434/v1/completions",
             model = "qwen2.5-coder:1.5b",
-            stream = true,
+            -- stream = true,
+            stream = false,
+
+            optional = {
+              max_tokens = 56,
+              top_p = 0.9,
+            },
 
             template = {
               prompt = function(pref, suff)
@@ -68,11 +78,76 @@ return {
           minuet = {
             name = "minuet",
             module = "minuet.blink",
+            async = true,
+            timeout_ms = 5000,
             score_offset = 100,
           },
         },
       },
+
+      completion = {
+        trigger = {
+          prefetch_on_insert = false,
+        },
+      },
     },
+
+    -- opts = function(_, opts)
+    --   opts.sources = opts.sources or {}
+    --   opts.sources.default = opts.sources.default or {}
+    --   opts.sources.providers = opts.sources.providers or {}
+    --
+    --   table.insert(opts.sources.default, "minuet")
+    --
+    --   opts.sources.providers.minuet = {
+    --     name = "minuet",
+    --     module = "minuet.blink",
+    --   }
+    --
+    --   return opts
+    -- end,
+
+    -- opts = {
+    --   keymap = {
+    --     -- ["<A-y>"] = require("minuet").make_blink_map(),
+    --     --
+    --     -- ["<A-y>"] = {
+    --     --   function(cmp)
+    --     --     cmp.show({
+    --     --       providers = { "minuet" },
+    --     --     })
+    --     --   end,
+    --     -- },
+    --   },
+    --
+    --   sources = {
+    --     default = {
+    --       "lsp",
+    --       "path",
+    --       "snippets",
+    --       "buffer",
+    --       "minuet",
+    --     },
+    --
+    --     providers = {
+    --       minuet = {
+    --         name = "minuet",
+    --         module = "minuet.blink",
+    --         -- score_offset = 100,
+    --
+    --         async = true,
+    --         timeout_ms = 5000,
+    --         score_offest = 50,
+    --       },
+    --     },
+    --   },
+    --
+    --   completion = {
+    --     trigger = {
+    --       prefetch_on_insert = false,
+    --     },
+    --   },
+    -- },
   },
 }
 
