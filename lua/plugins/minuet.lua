@@ -6,18 +6,26 @@ return {
         provider = "openai_fim_compatible",
 
         -- Small context is intentional for our first test.
-        context_window = 768,
+        -- context_window = 768,
+        -- context_window = 16000,
+        -- context_ratio = 0.75,
+        context_window = 4000,
+        context_ratio = 0.75,
 
         -- Only request one completion.
         n_completions = 1,
 
         -- Give the local model enough time.
         -- request_timeout = 5,
-        request_timeout = 20000,
+        -- request_timeout = 20000,
+        request_timeout = 5000,
 
         -- Don't spam Ollama while we're testing.
-        throttle = 1000,
-        debounce = 400,
+        -- throttle = 1000,
+        -- debounce = 400,
+
+        throttle = 300,
+        debounce = 100,
 
         notify = "debug",
 
@@ -48,11 +56,13 @@ return {
             end,
             end_point = "http://localhost:11434/v1/completions",
             model = "qwen2.5-coder:1.5b",
-            -- stream = true,
-            stream = false,
+            stream = true,
+            -- stream = false,
 
             optional = {
-              max_tokens = 56,
+              -- max_tokens = 56,
+              -- max_tokens = 128,
+              max_tokens = 48,
               top_p = 0.9,
             },
 
