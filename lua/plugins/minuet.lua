@@ -86,7 +86,14 @@ return {
               temperature = 0.1,
               -- temperature = 0.2,
 
-              keep_alive = -1,
+              -- keep_alive = -1,
+            },
+
+            transform = {
+              function(data)
+                data.body.keep_alive = -1
+                return data
+              end,
             },
 
             -- NOTE: Remove manual fill in the middle templating.
