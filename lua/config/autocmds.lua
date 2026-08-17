@@ -8,12 +8,14 @@
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
 -- Open Floating Diagnostic on still cursor
-vim.api.nvim_create_autocmd("CursorHold", {
-  callback = function()
-    vim.diagnostic.open_float(nil, {
-      focusable = false,
-      border = "rounded",
-      source = "if_many",
-    })
-  end,
-})
+-- NOTE: It's pretty annoying and repetative now.
+-- I added this when I didn't know how to manually handle diagnositcs.
+-- vim.api.nvim_create_autocmd("CursorHold", {
+--   callback = function()
+--     vim.diagnostic.open_float(nil, {
+--       focusable = false,
+--       border = "rounded",
+--       source = "if_many",
+--     })
+--   end,
+-- })
