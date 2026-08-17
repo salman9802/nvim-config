@@ -15,3 +15,33 @@ end, { desc = "Find all files (including ignored)" })
 -- vim.keymap.set("n", "<leader>Np", function()
 --   print(vim.fn.expand("%:p"))
 -- end, { desc = "Print current file path" })
+
+-- ========================= AI =========================
+-- Toggle auto complete (AI completion)
+-- vim.keymap.set("n", "<leader>uo", "<cmd>Minuet virtualtext toggle<cr>", {
+--   desc = "Toggle AI Completion",
+-- })
+
+local ai_completion_enabled = true
+
+Snacks.toggle
+  .new({
+    name = "AI Completion",
+
+    get = function()
+      return ai_completion_enabled
+    end,
+
+    set = function(value)
+      ai_completion_enabled = value
+
+      local virtualtext = require("minuet.virtualtext")
+
+      if value then
+        virtualtext.action.enable_auto_trigger()
+      else
+        virtualtext.action.disable_auto_trigger()
+      end
+    end,
+  })
+  :map("<leader>uo")
