@@ -41,6 +41,14 @@ return {
 
         notify = "debug",
 
+        enable_predicates = {
+          function()
+            -- If the toggle is false, this returns false.
+            -- Minuet will self-terminate BEFORE spawning curl or system processes.
+            return _G.ai_completion_enabled -- set from `keymaps.lua`
+          end,
+        },
+
         virtualtext = {
           auto_trigger_ft = {
             "typescript",

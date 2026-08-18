@@ -37,26 +37,30 @@ Snacks.toggle
   })
   :map("<leader>uo")
 
-local ai_completion_enabled = true
+_G.ai_completion_enabled = true -- used by `minuet.lua`
 Snacks.toggle
   .new({
     name = "AI Completion toggle",
 
     get = function()
-      return ai_completion_enabled
+      return _G.ai_completion_enabled
     end,
 
     set = function(value)
-      ai_completion_enabled = value
+      _G.ai_completion_enabled = value
 
       if value then
         -- 1. Unfreeze and globally enable auto-triggers
-        vim.cmd("Minuet virtualtext enable")
-        vim.cmd("Minuet blink enable")
+        -- vim.cmd("Minuet virtualtext enable")
+        -- vim.cmd("Minuet blink enable")
+        Snacks.notify.info("Minuet Auto-Triggers Restored", { title = "Minuet AI" })
       else
         -- 1. Force-terminate existing buffer jobs and hooks immediately
-        vim.cmd("Minuet virtualtext disable")
-        vim.cmd("Minuet blink disable")
+        -- vim.cmd("Minuet virtualtext disable")
+        -- vim.cmd("Minuet blink disable")
+        -- Force-clear any current residual virtual text hanging out in your active buffer
+        pcall(vim.cmd, "Minuet virtualtext disable")
+        Snacks.notify.warn("Minuet Auto-Triggers Blocked (0% CPU)", { title = "Minuet AI" })
       end
     end,
 
